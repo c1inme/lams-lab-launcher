@@ -1,0 +1,34 @@
+{
+  "_doc": "Ngày kỷ niệm & sinh nhật gia đình. Thêm các mục vào mảng 'days' theo mẫu trong '_example'. Để rỗng [] nếu chỉ dùng ngày lễ chung.",
+  "days": [],
+  "_example": [
+    {
+      "id": "example_wedding",
+      "day": 15,
+      "month": 6,
+      "year": 2020,
+      "kind": "wedding",
+      "who": "couple",
+      "image": "av_default_1",
+      "wishes": [
+        "Chúc mừng {n} năm kỷ niệm ngày cưới!",
+        "Hành trình {n} năm chung một chuyến xe",
+        "Mừng {n} năm đồng hành trên mọi nẻo đường"
+      ]
+    },
+    {
+      "id": "example_kid_birthday",
+      "day": 20,
+      "month": 10,
+      "year": 2018,
+      "kind": "birthday",
+      "who": "kid",
+      "image": "av_default_2",
+      "wishes": [
+        "Chúc mừng sinh nhật bé tròn {n} tuổi!",
+        "Bé tròn {n} tuổi rồi, luôn vui khoẻ nhé!",
+        "Thêm tuổi mới thật ngoan và nhiều niềm vui"
+      ]
+    }
+  ]
+}

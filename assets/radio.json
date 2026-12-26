@@ -1,0 +1,58 @@
+[
+  {
+    "id": "vov_gthcm",
+    "name": "Giao thông TP.HCM",
+    "short": "91",
+    "freq": "FM 91",
+    "urls": [
+      "https://play.vovgiaothong.vn/live/gthcm/playlist.m3u8",
+      "https://str.vov.gov.vn/vovlive/vovGTHCM.sdp_aac/playlist.m3u8"
+    ]
+  },
+  {
+    "id": "vov_gthn",
+    "name": "Giao thông Hà Nội",
+    "short": "91",
+    "freq": "FM 91",
+    "urls": [
+      "https://play.vovgiaothong.vn/live/gthn/playlist.m3u8"
+    ]
+  },
+  {
+    "id": "vov_mekong",
+    "name": "Giao thông Mê Kông",
+    "short": "90",
+    "freq": "FM 90",
+    "urls": [
+      "https://play.vovgiaothong.vn/live/mekong/playlist.m3u8",
+      "https://str.vov.gov.vn/vovlive/vovgtMeKong.sdp_aac/playlist.m3u8"
+    ]
+  },
+  {
+    "id": "vov1",
+    "name": "VOV1",
+    "short": "V1",
+    "freq": "Thời sự",
+    "urls": [
+      "https://audio-lss.vov.vn/live/vov1.m3u8"
+    ]
+  },
+  {
+    "id": "vov3",
+    "name": "VOV3",
+    "short": "V3",
+    "freq": "Âm nhạc",
+    "urls": [
+      "https://audio-lss.vov.vn/live/vov3.m3u8"
+    ]
+  },
+  {
+    "id": "vov2",
+    "name": "VOV2",
+    "short": "V2",
+    "freq": "Văn hoá",
+    "urls": [
+      "https://audio-lss.vov.vn/live/vov2.m3u8"
+    ]
+  }
+]

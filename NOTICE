@@ -1,0 +1,51 @@
+Lams Lab Launcher
+=================
+
+Project License
+---------------
+Lams Lab Launcher
+Copyright 2026 LAM'S LAB
+
+The project's own source code is licensed under the Apache License, Version 2.0.
+See the LICENSE file. Third-party items listed below keep their own licenses.
+
+Third-Party Material
+--------------------
+This repository includes or interacts with the following third-party works:
+
+1. Fonts (assets/fonts/)
+   - Inter (Inter-Regular.ttf, Inter-SemiBold.ttf, Inter-Bold.ttf)
+   - Space Grotesk (SpaceGrotesk-SemiBold.ttf, SpaceGrotesk-Bold.ttf)
+   Licensed under the SIL Open Font License 1.1 (OFL-1.1).
+   https://openfontlicense.org/
+
+2. OpenStreetMap Data & Services
+   - Speed limit and road name lookups (OsmRoadSource), geocoding (Nominatim),
+     and trip map tiles use OpenStreetMap data and services.
+   - (c) OpenStreetMap contributors.
+   - Data licensed under the Open Database License (ODbL) 1.0.
+   - https://www.openstreetmap.org/copyright
+
+3. OBDb Vehicle Signal Definitions (assets/obdb/, assets/cars/)
+   - assets/obdb/kia_seltos.json is from the OBDb project, OBDb/Kia-Seltos
+     (https://github.com/OBDb/Kia-Seltos, signalsets/v3/default.json),
+     licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0).
+     https://creativecommons.org/licenses/by-sa/4.0/
+   - assets/obdb/kia_seltos_glossary.csv and assets/cars/kia-seltos-2021.json are
+     derived works of that data (adding confirmed/rejected signal statuses and vehicle
+     profile mappings) and are shared under the same CC BY-SA 4.0 license.
+   - See assets/obdb/NOTICE.txt for details.
+
+4. Background & Static Media Assets (assets/bg/, res/)
+   - Background images in assets/bg were created by LAM'S LAB and are covered by the
+     project license.
+
+5. Third-Party Trademarks
+   - Android, Google Maps, and Gemini are trademarks of Google LLC.
+   - Waze is a trademark of Waze Mobile Ltd.
+   - Bluetooth is a registered trademark of Bluetooth SIG, Inc.
+   - Kia and Seltos are trademarks of Kia Corporation.
+   - VOV / VOV Giao Thong are trademarks of Voice of Vietnam.
+   - All other product names, logos, and brands are property of their respective owners.
+     Their mention in this repository is for identification and compatibility purposes only
+     and does not imply affiliation or endorsement.

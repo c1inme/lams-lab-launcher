@@ -1,0 +1,31 @@
+# Build outputs
+build/
+gen/
+test/out/
+*.idsig
+*.apk
+/LamsLabLauncher*.apk
+
+# Local secrets & keys (never commit)
+local.properties
+*.keystore
+*.jks
+*.p12
+*.pfx
+*.pem
+*.key
+.env
+.env.*
+*.env
+
+# Private leak-check patterns (keep outside repo or untracked)
+tools/private-words.txt
+
+# Python / tooling / OS / IDE
+.venv/
+venv/
+__pycache__/
+.DS_Store
+*.swp
+.idea/
+*.iml

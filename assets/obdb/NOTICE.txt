@@ -1,0 +1,8 @@
+Signal definitions in kia_seltos.json are from the OBDb project – OBDb/Kia-Seltos
+(https://github.com/OBDb/Kia-Seltos, signalsets/v3/default.json), licensed under
+Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0):
+https://creativecommons.org/licenses/by-sa/4.0/
+
+kia_seltos_glossary.csv is a derived work of that data (statuses confirmed/rejected
+added from our own vehicle logs) and is shared under the same CC BY-SA 4.0 licence.
+Changes: added confirmed/rejected status per signal for a 2023 Kia Seltos 1.6 MPI AT.

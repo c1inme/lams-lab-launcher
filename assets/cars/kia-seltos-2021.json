@@ -1,0 +1,189 @@
+{
+  "schema": 1,
+  "id": "kia-seltos-2021",
+  "name": "Kia Seltos 2021 (1.4T / 1.6, hộp số 6AT, bình xăng 50 L)",
+  "version": "2026.12.23-1",
+  "_doc": "Xem assets/cars/README.md. byte = chỉ số byte tính từ 0 NGAY SAU DID (sau 62xxxx; với 21xx là sau 61xx) – giống ObdParse.byteAt / CarDecode.byteAfterHeader.",
+
+  "car": {
+    "tank_l": 50,
+    "rpm_max": 7000, "rpm_warn": 5500, "redline_rpm": 6500,
+    "engine_l": 1.591, "ve": 0.85,
+    "dte_k": 1.139,
+    "gear_ratios": [154.0, 94.0, 61.0, 45.0, 34.0, 26.0]
+  },
+
+  "engines": [
+    {"name": "1.6", "l": 1.591}, {"name": "1.5", "l": 1.497}, {"name": "1.4 Turbo", "l": 1.353}
+  ],
+
+  "requests": {
+    "body":        {"hdr": "770", "cmd": "22BC03", "period_ms": 1000, "note": "thân xe: cửa/cốp/phanh tay (b4), dây an toàn/capo/khoá điện (b5)"},
+    "body_bc06":   {"hdr": "770", "cmd": "22BC06", "period_ms": 1000, "note": "phanh (b4), xi nhan (b5)"},
+    "body_bc05":   {"hdr": "770", "cmd": "22BC05", "period_ms": 1000, "note": "đèn khẩn cấp (b4), ghế phụ có người (b5)"},
+    "lock":        {"hdr": "770", "cmd": "22BC04", "period_ms": 1000, "note": "chốt khoá cửa"},
+    "lights_bc09": {"hdr": "770", "cmd": "22BC09", "period_ms": 2000, "note": "dự phòng đèn khi 7A0 B00D không trả lời"},
+    "sunroof":     {"hdr": "7A0", "cmd": "22B008", "period_ms": 1000},
+    "lights":      {"hdr": "7A0", "cmd": "22B00D", "period_ms": 2000},
+    "mirror":      {"hdr": "7A0", "cmd": "22B00C", "period_ms": 2000},
+    "wiper":       {"hdr": "7A0", "cmd": "22B007", "period_ms": 2000},
+    "lux":         {"hdr": "7A0", "cmd": "22B003", "period_ms": 2000},
+    "washer":      {"hdr": "7A0", "cmd": "22B004", "period_ms": 2000},
+    "cluster":     {"hdr": "7C6", "cmd": "22B002", "period_ms": 20000, "period_nofix_ms": 600000, "note": "odo + xăng (lít) ở cụm đồng hồ; period_ms khi đã có xăng, period_nofix_ms khi chưa đọc được xăng"},
+    "cluster_b001":{"hdr": "7C6", "cmd": "22B001", "note": "chỉ ghi thô"},
+    "cluster_b003":{"hdr": "7C6", "cmd": "22B003", "note": "chỉ ghi thô"},
+    "engine_e001": {"hdr": "7E0", "cmd": "22E001", "period_ms": 60000, "period_moving_ms": 90000, "strip_nonhex": true, "note": "dầu máy, ắc quy, SOC, khí nạp"},
+    "hvac":        {"hdr": "7B3", "cmd": "220100", "period_ms": 5000, "note": "điều hoà: nhịp vòng đọc thô raw_plan (period_ms) + header gán loại sự kiện 'hvac'"},
+    "tcu":         {"hdr": "7E1", "cmd": "2201A0", "payload_prefix": true, "note": "hộp số 6AT: ATF, số, cần số"},
+    "mdps":        {"hdr": "7D4", "cmd": "220101", "payload_prefix": true, "stopped_only": true, "note": "trợ lực lái: góc lái"}
+  },
+
+  "signals": {
+    "door_fl":        {"req": "body", "byte": 4, "mask": "0x20", "type": "bool", "obdb": "SELTOS_DOOR_FL"},
+    "door_fr":        {"req": "body", "byte": 4, "mask": "0x10", "type": "bool", "obdb": "SELTOS_DOOR_FR"},
+    "door_rr":        {"req": "body", "byte": 4, "mask": "0x04", "type": "bool", "obdb": "SELTOS_DOOR_RR"},
+    "door_rl":        {"req": "body", "byte": 4, "mask": "0x01", "type": "bool", "obdb": "SELTOS_DOOR_RL"},
+    "trunk":          {"req": "body", "byte": 4, "mask": "0x80", "type": "bool", "obdb": "SELTOS_TRUNK"},
+    "handbrake":      {"req": "body", "byte": 4, "mask": "0x40", "type": "bool", "note": "0x40 = kéo phanh tay (khác bit 0x08 bám theo số P)"},
+    "doors_raw":      {"req": "body", "byte": 4, "type": "raw"},
+    "belt_driver":    {"req": "body", "byte": 5, "mask": "0x02", "type": "bool"},
+    "belt_pass":      {"req": "body", "byte": 5, "mask": "0x04", "type": "bool"},
+    "hood":           {"req": "body", "byte": 5, "mask": "0x01", "type": "bool", "obdb": "SELTOS_HOOD"},
+    "ignition":       {"req": "body", "byte": 5, "mask": "0x60", "type": "bool", "note": "khoá điện ON: bất kỳ bit nào trong mask"},
+    "brake":          {"req": "body_bc06", "byte": 4, "type": "nonzero"},
+    "turn_left":      {"req": "body_bc06", "byte": 5, "mask": "0x02", "type": "bool"},
+    "turn_right":     {"req": "body_bc06", "byte": 5, "mask": "0x01", "type": "bool"},
+    "hazard":         {"req": "body_bc05", "byte": 4, "mask": "0xF0", "match": "all", "type": "bool", "note": "0x50 trái / 0xA0 phải = xi nhan, không tính"},
+    "pass_occupied":  {"req": "body_bc05", "byte": 5, "mask": "0x80", "type": "bool"},
+    "locked":         {"req": "lock", "byte": 4, "mask": "0x0C", "match": "none", "type": "bool", "note": "0x0C = chốt lái/phụ đang mở (idle 0x0D); khoá → 0x01", "obdb": "SELTOS_LOCK_FL"},
+    "sunroof":        {"req": "sunroof", "byte": 6, "mask": "0x20", "type": "bool"},
+    "head_low":       {"req": "lights", "byte": 4, "mask": "0x01", "type": "bool", "note": "đèn cos"},
+    "head_high":      {"req": "lights", "byte": 4, "mask": "0x18", "type": "bool", "note": "đèn pha: 0x08 gạt pha giữ, 0x10 nháy pha", "obdb": "SELTOS_HL_HIGH"},
+    "head_park":      {"req": "lights", "byte": 4, "mask": "0x02", "type": "bool", "note": "đèn demi"},
+    "lights_fb_on":   {"req": "lights_bc09", "byte": 7, "mask": "0xC0", "match": "all", "type": "bool", "note": "dự phòng: đèn bật (không phân biệt demi/cos → coi là demi)"},
+    "lights_fb_high": {"req": "lights_bc09", "byte": 7, "mask": "0x03", "match": "all", "type": "bool", "note": "dự phòng: pha (chỉ tính khi lights_fb_on)"},
+    "mirror_motion":  {"req": "mirror", "byte": 4, "type": "raw", "values": {"folding": "0x40", "opening": "0x80"}, "note": "gập=0x40, mở=0x80 (hoạt động motor gương, không phải trạng thái)"},
+    "lux":            {"req": "lux", "byte": 6, "type": "raw", "note": "ban ngày ~0x47–0x51; che kín 0x0B–0x2B"},
+    "wiper_front":    {"req": "wiper", "byte": 4, "mask": "0x04", "type": "bool"},
+    "washer":         {"req": "washer", "byte": 7, "mask": "0x10", "type": "bool"},
+    "fuel_l":         {"req": "cluster", "byte": 4, "type": "num", "scale": 0.5, "max": 55, "invalid_raw": ["0xFF"], "pad_hex": "AA", "pad_bytes": [6, 7, 8], "unit": "L",
+                       "note": "loại khung hỏng: byte 6..8 toàn AA, hoặc raw 0 kèm các byte odo có mặt toàn AA"},
+    "odo_km":         {"req": "cluster", "byte": 6, "len": 3, "type": "num", "min": 1, "max": 2000000, "unit": "km"},
+    "oil_temp":       {"req": "engine_e001", "byte": 34, "type": "num", "scale": 0.75, "offset": -48, "min": -40, "max": 160, "unit": "°C", "obdb": "SELTOS_EOT"},
+    "batt_v":         {"req": "engine_e001", "byte": 4, "type": "num", "scale": 17.37, "div": 255, "unit": "V", "obdb": "SELTOS_BATTERY_V"},
+    "batt_ign_v":     {"req": "engine_e001", "byte": 5, "type": "num", "scale": 17.37, "div": 255, "unit": "V"},
+    "batt_soc":       {"req": "engine_e001", "byte": 6, "type": "num", "scale": 100, "div": 255, "unit": "%", "obdb": "SELTOS_BATTERY_SOC"},
+    "intake_temp":    {"req": "engine_e001", "byte": 33, "type": "num", "scale": 0.75, "offset": -48, "min": -40, "max": 140, "unit": "°C", "obdb": "SELTOS_EIT"},
+    "atf_temp":       {"req": "tcu", "byte": 13, "type": "num", "offset": -40, "min": -40, "max": 160, "unit": "°C", "obdb": "SELTOS_ATF_T"},
+    "tcu_gear":       {"req": "tcu", "byte": 21, "type": "raw", "min": 0, "max": 6, "note": "0 = đứng/không số"},
+    "selector":       {"req": "tcu", "byte": 20, "type": "enum", "values": {"5": "D", "6": "N", "7": "R", "8": "D", "9": "N", "10": "R", "11": "P"}, "default": "", "note": "11 = P, 10 = R, 9 = N, 8/5 = D; 0 = khung chuyển tiếp, bỏ qua"},
+    "steer_deg":      {"req": "mdps", "byte": 2, "len": 2, "signed": true, "type": "num", "scale": 0.1, "unit": "°"}
+  },
+
+  "obdb": {
+    "_doc": "tên chung → id tín hiệu OBDb của xe (assets/obdb). Mảng = thử lần lượt.",
+    "door_fl": "SELTOS_DOOR_FL", "door_fr": "SELTOS_DOOR_FR", "door_rl": "SELTOS_DOOR_RL", "door_rr": "SELTOS_DOOR_RR",
+    "hood": "SELTOS_HOOD", "trunk": "SELTOS_TRUNK", "handbrake": "SELTOS_HANDBRAKE", "lock_fl": "SELTOS_LOCK_FL",
+    "gear_r": "SELTOS_GEAR_R", "head_high": "SELTOS_HL_HIGH",
+    "belt_rl": "SELTOS_BELT_RL", "belt_rm": "SELTOS_BELT_RM", "belt_rr": "SELTOS_BELT_RR",
+    "oil_temp": "SELTOS_EOT", "oil_temp_calc": "SELTOS_CALC_OIL_T", "intake_temp": "SELTOS_EIT",
+    "cabin_temp": "SELTOS_TEMP_INT", "outside_temp": "SELTOS_TEMP_EXT",
+    "batt_soc": "SELTOS_BATTERY_SOC", "batt_v": ["SELTOS_BATTERY_V", "SELTOS_VPWR"],
+    "rpm": ["SELTOS_RPM", "SELTOS_RPM_7E5"],
+    "atf_temp": ["SELTOS_ATF_T", "SELTOS_ATF_T_7E1"], "tc_slip": "SELTOS_TORQUE_CONVERTER_SLIP",
+    "brake_pressure": "SELTOS_BRAKE_P_V2", "steer_angle": ["SELTOS_WHEEL_ANGLE_ABS", "SELTOS_STEER_ANGLE_V2"],
+    "park_sens_rear": "SELTOS_PARKING_SENS_REAR", "park_sens_rear_center": "SELTOS_PARKING_SENS_REAR_CENTER",
+    "tp_fl": "SELTOS_TP_FL", "tp_fr": "SELTOS_TP_FR", "tp_rl": "SELTOS_TP_RL", "tp_rr": "SELTOS_TP_RR",
+    "tp_fl_invalid": "SELTOS_FL_INVALID", "tp_fr_invalid": "SELTOS_FR_INVALID", "tp_rl_invalid": "SELTOS_RL_INVALID", "tp_rr_invalid": "SELTOS_RR_INVALID",
+    "tt_fl": "SELTOS_TT_FL", "tt_fr": "SELTOS_TT_FR", "tt_rl": "SELTOS_TT_RL", "tt_rr": "SELTOS_TT_RR",
+    "misfire_1": "SELTOS_MISFIRES_C1_CUR", "misfire_2": "SELTOS_MISFIRES_C2_CUR", "misfire_3": "SELTOS_MISFIRES_C3_CUR", "misfire_4": "SELTOS_MISFIRES_C4_CUR",
+    "knock_1": "SELTOS_KNOCK_RETARD_1", "knock_2": "SELTOS_KNOCK_RETARD_2", "knock_3": "SELTOS_KNOCK_RETARD_3", "knock_4": "SELTOS_KNOCK_RETARD_4",
+    "inj_dur_1": "SELTOS_INJ_DUR_1", "inj_dur_2": "SELTOS_INJ_DUR_2", "inj_dur_3": "SELTOS_INJ_DUR_3", "inj_dur_4": "SELTOS_INJ_DUR_4"
+  },
+
+  "thresholds": {
+    "_doc": "giữ nguyên phép so sánh trong code (≥ hay >), chỉ đổi con số.",
+    "oil_warn_c": 110, "oil_crit_c": 125,
+    "oil_sport_hot_c": 115,
+    "oil_moving_warm_c": 110, "oil_moving_hot_c": 120,
+    "atf_warn_c": 105, "atf_crit_c": 120, "atf_hot_c": 115,
+    "ltft_warn_pct": 8, "ltft_crit_pct": 10,
+    "lux_dark": 36, "lux_bright": 60, "lux_tunnel": 20, "lux_dark_sustain_ms": 6000,
+    "coolant_warn_c": 100, "coolant_crit_c": 105,
+    "coolant_view_warn_c": 102, "coolant_view_danger_c": 110, "coolant_view_cold_c": 50,
+    "atf_min_c": 100,
+    "rpm_hi": 3500, "rpm_hi_cold": 2500,
+    "cold_c": 60, "cold_rpm": 3000, "cold_load": 70
+  },
+
+  "obdb_groups": [
+    {"_doc": "nhóm màn OBDb, khớp từ trên xuống (nhóm đứng trước thắng): hdr | hdr_did [hdr, tiền tố DID] | id_contains (chuỗi con của id, IN HOA). Không khớp → nhóm 3 (Động cơ). 0 Lốp · 1 Phanh&lái · 2 Thân xe · 3 Động cơ · 4 Hộp số · 5 Điều hoà · 6 Điện",
+     "group": 0, "hdr_did": [["7A0", "C00"]], "id_contains": ["_TP_", "_TT_", "_TB_", "TPMS"]},
+    {"group": 1, "hdr": ["7D1", "7D4"], "id_contains": ["BRAKE_P", "STEER", "WHEEL_ANGLE", "WHEEL_SPEED", "TIRE_", "TC_SWITCH", "MDPS", "ESC"]},
+    {"group": 2, "hdr": ["770", "7A0"], "id_contains": ["DOOR", "LOCK_", "BELT", "HOOD", "TRUNK", "HANDBRAKE", "GEAR_R", "HL_", "TURN_", "HAZARD", "PARKING_SENS", "LIGHTS_"]},
+    {"group": 5, "hdr": ["7B3"], "id_contains": ["HVAC", "TEMP_INT", "TEMP_EXT"]},
+    {"group": 4, "hdr": ["7E1"], "id_contains": ["ATF", "GEAR", "SLIP", "CLUTCH", "CLU_", "TURBINE", "OUTPUT_RPM", "ACCELERATOR_PEDAL", "BRAKE_PEDAL"]},
+    {"group": 6, "id_contains": ["VPWR", "SUPPLY_VOLTAGE", "SYSTEM_VOLTAGE", "BATTERY_V_AFTER", "AUX_SOC", "QUIESCENT"]}
+  ],
+
+  "signal_status": {
+    "_doc": "Trạng thái bước Thử tín hiệu xe: ok = đã xác nhận, todo = chưa dò / cần dò thêm",
+    "turn_l": "ok", "turn_r": "ok", "hazard": "ok", "door_fl": "ok", "door_fr": "ok", "door_rl": "ok", "door_rr": "ok", "trunk": "ok", "lights_park": "ok", "lights_low": "ok", "lights_high": "ok", "lights_flash": "ok", "belt": "ok", "lock": "ok", "brake": "ok", "sunroof": "ok", "pass_seat": "ok", "pass_belt": "ok", "hood": "ok", "door_lock": "ok", "fuel": "ok", "steer": "ok", "handbrake": "ok", "gear_r": "ok", "gear_n": "ok", "gear_d": "ok", "wiper": "ok", "washer": "ok", "mirror_fold": "ok", "lux_cover": "ok",
+    "gear_p": "ok", "tires": "todo", "park_sens": "todo", "rear_wiper": "todo", "rear_defog": "todo", "fog": "todo", "window_fl": "todo"
+  },
+  "wizard_fast": [
+    ["770", "22BC01", "22BC03", "22BC04", "22BC05", "22BC06", "22BC07", "22BC08", "22BC09", "22BC10",
+            "220100", "220101", "220102", "220103", "22010A", "22010E"],
+    ["7A0", "22B001", "22B002", "22B003", "22B004", "22B005", "22B006", "22B007", "22B008", "22B009", "22B00A", "22B00B", "22B00C", "22B00D", "22B00E", "22B00F", "22B010", "22B011", "22B012", "22C00B"],
+    ["7C6", "22B001", "22B002", "22B003"],
+    ["7D4", "220101"],
+    ["7E1", "220100", "220101"]
+  ],
+  "wizard_m22": [
+    ["7A0", "220100", "220101"],
+    ["7D1", "220101"],
+    ["7D4", "220101"]
+  ],
+  "wizard_scan": [
+    {"hdr": "7A0", "ranges": [["0xB001", "0xB020"], ["0xC001", "0xC00F"]]},
+    {"hdr": "770", "ranges": [["0xBC01", "0xBC10"], ["0xB001", "0xB010"]]},
+    {"hdr": "7C6", "ranges": [["0xB001", "0xB010"]]}
+  ],
+  "safe_while_driving": ["7A0", "770", "7B3", "7C6"],
+  "didscan_kwp_hdrs": ["7E0", "7E1"],
+  "didscan_ranges": [["0x0100", "0x01FF"], ["0xB000", "0xB0FF"], ["0xC000", "0xC0FF"], ["0xBC00", "0xBC1F"], ["0xF100", "0xF1FF"]],
+  "cluster_ext_dids": [["0xB000", "0xB1FF"]],
+
+  "raw_plan": [
+    ["7E0", "2101", "2102", "2103", "2104", "2105", "2106"],
+    ["7E1", "2201A0", "2201A1", "2201A3", "2201A7"],
+    ["7B3", "220100", "220101", "220102"],
+    ["7E0", "2101", "2102", "2103", "2104", "2105", "2106"],
+    ["7D1", "220100", "220104"],
+    ["7A0", "22C00B"],
+    ["7E0", "2101", "2102", "2103", "2104", "2105", "2106"],
+    ["7E1", "2201A0"],
+    ["7D4", "220101", "220102"]
+  ],
+  "raw_stopped_only": ["7D1", "7D4"],
+  "hvac_cmds": ["220100", "220101", "220102"],
+  "probe_plan": [
+    ["7B3", "220100", "220101", "220102"],
+    ["7A0", "220100", "220101"],
+    ["7C6", "22B002"],
+    ["7E0", "220100", "220101"],
+    ["7D1", "220101", "220102"],
+    ["7D4", "220101"]
+  ],
+  "journey_plan": [
+    ["7B3", "220100", "220101", "220102"],
+    ["7A0", "220100", "220101", "220102", "22B001", "22C00B"],
+    ["7C6", "22B002", "22B001", "22B003"],
+    ["7E0", "220100", "220101", "220102", "2101"],
+    ["7E1", "2101", "2102", "220101"],
+    ["7D1", "220101", "220102"],
+    ["7D4", "220101"],
+    ["7D2", "220101"],
+    ["770", "22BC03", "22BC04", "22BC05", "22BC06"]
+  ]
+}
